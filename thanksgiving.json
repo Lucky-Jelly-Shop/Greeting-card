@@ -1,0 +1,27 @@
+{
+  "description": "一张秋日感恩节互动贺卡",
+  "title": "感恩节快乐",
+  "message": "感恩节快乐！\n谢谢你出现在我的生活里，\n让平凡的日子也有温暖的光。\n愿美好与你常在。",
+  "finish": "paint",
+  "alt": "水彩画中的秋日南瓜、枫叶、麦穗、橡果与烛光",
+  "shape": "portrait",
+  "effects": {
+    "sparkle": true
+  },
+  "lang": "zh",
+  "image": "thanksgiving-cover.png",
+  "back": [
+    "献给每一份值得珍惜的相遇"
+  ],
+  "paper": "cream",
+  "page": {
+    "heading": "感恩节快乐",
+    "hintText": "点击卡片打开，拖动卡片翻面"
+  },
+  "name": "感恩节的暖意",
+  "foil": {
+    "border": true,
+    "on": "none",
+    "colour": "copper"
+  }
+}
