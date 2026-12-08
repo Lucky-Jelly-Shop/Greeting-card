@@ -83,6 +83,24 @@ async function callOpenAiCompatibleImages({ baseUrl, apiKey, model, prompt, size
   throw new Error('生图返回格式不受支持');
 }
 
+export async function generatePlatformImageDirect({ prompt, theme = 'christmas', size = '1024x1536' }) {
+  if (!prompt || !String(prompt).trim()) {
+    throw new Error('请提供封面画面描述（Prompt）');
+  }
+  const apiKey = (process.env.PLATFORM_IMAGE_API_KEY || '').trim();
+  if (!apiKey) {
+    throw new Error('平台生图服务未配置 PLATFORM_IMAGE_API_KEY');
+  }
+  const finalPrompt = buildFestivePrompt(prompt, theme);
+  return callOpenAiCompatibleImages({
+    baseUrl: process.env.PLATFORM_IMAGE_BASE_URL || 'https://api.alice.fans/api/v1',
+    apiKey,
+    model: process.env.PLATFORM_IMAGE_MODEL || 'image-hd',
+    prompt: finalPrompt,
+    size: process.env.PLATFORM_IMAGE_SIZE || size,
+  });
+}
+
 export async function generateImage({ mode = 'byok', prompt, theme = 'christmas', size = '1024x1536', byok = {}, orderId }) {
   if (!prompt || !String(prompt).trim()) {
     return { ok: false, status: 400, code: 'PROMPT_REQUIRED', message: '请输入画面描述（Prompt）' };

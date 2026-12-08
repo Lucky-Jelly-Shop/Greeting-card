@@ -16,6 +16,7 @@ import {
   closeOrder,
   handleWebhook,
 } from './services/payment.js';
+import { handleAgentCreateCard } from './services/machinePay.js';
 import { THEMES, PRESET_COVERS, GREETING_PRESETS, DEMO_CARDS } from './data/presets.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -91,6 +92,8 @@ app.get('/api/cards/:id', async (req, res) => {
   }
   res.json({ ok: true, card });
 });
+
+app.all('/api/agent/create-card', handleAgentCreateCard);
 
 app.post('/api/ai/generate', async (req, res) => {
   const result = await generateImage(req.body || {});
