@@ -346,7 +346,7 @@ export default function AiImageModal({
               <div className="status-item">
                 <span className="status-label">平台生图服务</span>
                 <span className={`status-badge ${health?.aiConfigured ? 'ok' : 'pending'}`}>
-                  {health?.aiConfigured ? `已就绪 (${health.aiModel || 'Seedream'})` : '待配置 (.env)'}
+                  {health?.aiConfigured ? '已就绪' : '待配置 (.env)'}
                 </span>
               </div>
               <div className="status-item">

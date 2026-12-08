@@ -4,7 +4,7 @@ import { consumePaidOrder, verifyPaidOrder } from './payment.js';
 export function getAiStatus() {
   const apiKey = (process.env.PLATFORM_IMAGE_API_KEY || '').trim();
   const baseUrl = (process.env.PLATFORM_IMAGE_BASE_URL || 'https://api.alice.fans/api/v1').trim();
-  const model = (process.env.PLATFORM_IMAGE_MODEL || 'volcengine/doubao-seedream-5-0').trim();
+  const model = (process.env.PLATFORM_IMAGE_MODEL || 'image-hd').trim();
   return {
     configured: Boolean(apiKey),
     baseUrlConfigured: Boolean(baseUrl),
@@ -138,7 +138,7 @@ export async function generateImage({ mode = 'byok', prompt, theme = 'christmas'
     const imageUrl = await callOpenAiCompatibleImages({
       baseUrl: process.env.PLATFORM_IMAGE_BASE_URL || 'https://api.alice.fans/api/v1',
       apiKey: process.env.PLATFORM_IMAGE_API_KEY,
-      model: process.env.PLATFORM_IMAGE_MODEL || 'volcengine/doubao-seedream-5-0',
+      model: process.env.PLATFORM_IMAGE_MODEL || 'image-hd',
       prompt: finalPrompt,
       size: process.env.PLATFORM_IMAGE_SIZE || size,
     });
